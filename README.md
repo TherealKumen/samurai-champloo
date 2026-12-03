@@ -57,57 +57,7 @@ window.SITE_CONFIG = {
 
 `script.js` 会去掉 `samurai_champloo_ost/output/` 前缀再用 `mediaBase` 重新拼接，所以同一份 `ost-data.js` 本地与线上都能用。对象存储里请把 `output/` 目录的内容直接传到桶根目录，不要带 `output` 这一层。
 
-## 推送到 GitHub
-
-仓库内不含任何凭据，推送时用 PAT 临时认证（不会写进 `.git/config`）：
-
-```powershell
-$env:GITHUB_TOKEN = '<你的 GitHub PAT>'   # classic PAT 勾选 repo；fine-grained 需 Administration + Contents 读写
-pwsh -File deploy/push-to-github.ps1 -EnablePages
-```
-
-脚本会：校验身份 → 不存在则创建 `TherealKumen/samurai-champloo` → 推送 `main` → 可选开启 GitHub Pages（`https://therealkumen.github.io/samurai-champloo/`）。
-
-> 音频不在仓库里，Pages 上 SOUNDTRACK 页面需要把 `config.js` 的 `mediaBase` 指向已上传 OST 的 CDN，否则 85 条音轨请求会 404。
-
-## 部署
-
-完整步骤见 [`deploy/上线完整教程.md`](deploy/上线完整教程.md)，方案对比见 [`deploy/README-部署.md`](deploy/README-部署.md)。
-
-架构：站点本体走 Cloudflare Pages（静态），OST 音频（约 550 MB / 85 个文件）走 Cloudflare R2 + CDN。
-
-常用脚本：
-
-```powershell
-# 生成 dist/（注入 mediaBase）
-pwsh -File deploy/build-dist.ps1 -MediaBase 'https://media.samurai-champloo.cc.cd/'
-
-# 发布到 Cloudflare Pages
-$env:CLOUDFLARE_API_TOKEN  = '<token>'
-$env:CLOUDFLARE_ACCOUNT_ID = '<account id>'
-pwsh -File deploy/deploy-cloudflare.ps1 -MediaBase 'https://media.samurai-champloo.cc.cd/'
-
-# 上传 / 校验音频
-$env:R2_ENDPOINT = 'https://<账号ID>.r2.cloudflarestorage.com'
-$env:R2_AK       = '<Access Key ID>'
-$env:R2_SK       = '<Secret Access Key>'
-pwsh -File deploy/upload-media.ps1 -Endpoint $env:R2_ENDPOINT -Bucket 'samurai' -AccessKey $env:R2_AK -SecretKey $env:R2_SK
-pwsh -File deploy/verify-r2.ps1    -Endpoint $env:R2_ENDPOINT -Bucket 'samurai' -AccessKey $env:R2_AK -SecretKey $env:R2_SK
-```
-
-> 凭据一律走环境变量，仓库内只有占位符。
-
-## 未纳入版本控制的内容
-
-| 路径 | 原因 |
-| --- | --- |
-| `samurai_champloo_ost/` | 约 550 MB 版权音频与封面，超出 Git / GitHub 合理体积，改由对象存储分发 |
-| `wallpaper/`、`ART BOOK/`、`character/`、`story/` 下的**原始高清图** | 站点只引用各自 `opt/`（及 `wallpaper/gallery/`）压缩版；原图合计约 70 MB |
-| `dist/` | 构建产物，由 `deploy/build-dist.ps1` 生成 |
-| `deploy/tools/`、`deploy/_media-lite*` | 上传工具与瘦身中间产物 |
-| `.claude/`、`.vscode/` | 本地编辑器配置 |
-
-仓库内**不含任何真实凭据**：部署脚本中的 token / Access Key 全部是 `<token>` 这类占位符，运行时从环境变量读取。
+` 这类占位符，运行时从环境变量读取。
 
 ## 素材与版权
 
