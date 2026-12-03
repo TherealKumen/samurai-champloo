@@ -57,6 +57,19 @@ window.SITE_CONFIG = {
 
 `script.js` 会去掉 `samurai_champloo_ost/output/` 前缀再用 `mediaBase` 重新拼接，所以同一份 `ost-data.js` 本地与线上都能用。对象存储里请把 `output/` 目录的内容直接传到桶根目录，不要带 `output` 这一层。
 
+## 推送到 GitHub
+
+仓库内不含任何凭据，推送时用 PAT 临时认证（不会写进 `.git/config`）：
+
+```powershell
+$env:GITHUB_TOKEN = '<你的 GitHub PAT>'   # classic PAT 勾选 repo；fine-grained 需 Administration + Contents 读写
+pwsh -File deploy/push-to-github.ps1 -EnablePages
+```
+
+脚本会：校验身份 → 不存在则创建 `TherealKumen/samurai-champloo` → 推送 `main` → 可选开启 GitHub Pages（`https://therealkumen.github.io/samurai-champloo/`）。
+
+> 音频不在仓库里，Pages 上 SOUNDTRACK 页面需要把 `config.js` 的 `mediaBase` 指向已上传 OST 的 CDN，否则 85 条音轨请求会 404。
+
 ## 部署
 
 完整步骤见 [`deploy/上线完整教程.md`](deploy/上线完整教程.md)，方案对比见 [`deploy/README-部署.md`](deploy/README-部署.md)。
