@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAMURAI CHAMPLOO 混沌武士同人站 —— OST 播放器、设定集、壁纸与角色资料。">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="混沌武士 | SAMURAI CHAMPLOO">
+  <meta property="og:description" content="SAMURAI CHAMPLOO 混沌武士同人站 —— OST 播放器、设定集、壁纸与角色资料。">
+  <meta name="twitter:card" content="summary">
+  <title>混沌武士</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wall"><div class="wall-veil"></div></div>
+  <div id="fx"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">SAMURAI<br>CHAMPLOO</div>
+      <button id="shuffle" class="seal" aria-label="随机切换壁纸"><span>壁</span></button>
+      <button id="mute" class="mute" type="button" aria-pressed="false" aria-label="音效开关"><i></i><i></i><i></i><span>SFX</span></button>
+    </div>
+    <nav id="menu"></nav>
+  </header>
+
+  <main id="view"></main>
+
+  <footer class="bottom">&copy; SAMURAI CHAMPLOO — 个人创想</footer>
+
+  <script src="config.js"></script>
+  <script src="ost-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

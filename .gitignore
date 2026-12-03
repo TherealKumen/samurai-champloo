@@ -1,0 +1,52 @@
+# ============================================================
+# 不纳入版本控制的内容
+# ============================================================
+
+# --- 构建产物（deploy/build-dist.ps1 生成） ---
+/dist/
+
+# --- 原始 OST 媒体（约 550 MB，版权音频，不进仓库） ---
+/samurai_champloo_ost/
+
+# --- 上传 / 瘦身工具产生的中间目录 ---
+/deploy/tools/
+/deploy/_media-lite*/
+/deploy/_test-lite*/
+
+# --- 原始高清素材（站点实际只引用各自的 opt/ 与 gallery/ 压缩版） ---
+/wallpaper/*.jpg
+/wallpaper/*.png
+/wallpaper/*.webp
+/wallpaper/*.avif
+/character/*.jpg
+/character/*.png
+/character/*.webp
+/story/*.jpg
+/story/*.png
+/story/*.webp
+/ART BOOK/*.jpg
+/ART BOOK/*.png
+/ART BOOK/*.webp
+
+# --- 本地编辑器 / 工具配置 ---
+/.claude/
+/.vscode/
+/.idea/
+
+# --- 环境变量与密钥（即使当前没有，也防止误提交） ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- 临时文件与系统垃圾 ---
+*.zip
+*.tmp
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,40 @@
+# Cloudflare Pages 响应头配置
+# 语法：路径行不缩进，下面的头缩进两个空格；同一路径可有多条头。
+# 规则从通用到具体，后面的会覆盖前面的。
+#
+# 为什么重要：Pages 默认给所有资源的 cache-control 是 max-age=0, must-revalidate，
+# 每个访客（尤其国内跨境线路 150ms+ 一个来回）每次打开都要重新校验一遍。
+# 这里让图片/JS/CSS 走长缓存，只有 HTML 保持即时校验。
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/*.css
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/*.jpg
+  Cache-Control: public, max-age=2592000
+
+/*.jpeg
+  Cache-Control: public, max-age=2592000
+
+/*.png
+  Cache-Control: public, max-age=2592000
+
+/*.webp
+  Cache-Control: public, max-age=2592000
+
+/*.svg
+  Cache-Control: public, max-age=2592000
