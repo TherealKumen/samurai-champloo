@@ -38,26 +38,6 @@
 └── deploy/               部署脚本与上线教程（Cloudflare Pages + R2）
 ```
 
-## 本地运行
-
-任意静态服务器，根目录指向本文件夹即可（直接双击 `index.html` 也能跑，但 `file://` 下部分音频解码行为不同）：
-
-```bash
-python -m http.server 8765
-# 打开 http://127.0.0.1:8765/index.html
-```
-
-音频按 `ost-data.js` 里的相对路径 `samurai_champloo_ost/output/...` 请求；本地把 OST 放到该目录即可。线上则通过 `config.js` 的 `mediaBase` 指向对象存储 / CDN：
-
-```js
-window.SITE_CONFIG = {
-  mediaBase: 'https://media.example.com/'   // 必须以 / 结尾
-};
-```
-
-`script.js` 会去掉 `samurai_champloo_ost/output/` 前缀再用 `mediaBase` 重新拼接，所以同一份 `ost-data.js` 本地与线上都能用。对象存储里请把 `output/` 目录的内容直接传到桶根目录，不要带 `output` 这一层。
-
-` 这类占位符，运行时从环境变量读取。
 
 ## 素材与版权
 
